@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:0}
 body{background:#f0f2f5;color:#333;display:flex;justify-content:center}
-.app-container{width:100%;max-width:450px;background:#fff;min-height:100vh;box-shadow:0 0 15px rgba(0,0,0,.1);padding-bottom:30px;position:relative}
+.app-container{width:100%;max-width:450px;background:#fff;min-height:100vh;box-shadow:0 0 15px rgba(0,0,0,.1);position:relative;padding-bottom:85px}
 .header{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;padding:18px 20px 20px;border-bottom-left-radius:20px;border-bottom-right-radius:20px;position:relative}
 .top-row{display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:19px;font-weight:800}
@@ -23,167 +23,192 @@ body{background:#f0f2f5;color:#333;display:flex;justify-content:center}
 .card h3{font-size:16px;margin-bottom:8px;color:#1e3c72}
 input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:14px}
 button{width:100%;padding:12px;background:#2a5298;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+button:disabled{opacity:.6;cursor:not-allowed}
 button.btn-green{background:#10b981}
 button.btn-red{background:#ef4444;margin-top:15px}
 button.btn-gray{background:#6b7280}
 .task-item{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:12px;border-radius:8px;border:1px solid #eee;margin-top:10px}
 .task-btn{width:auto;padding:8px 14px;font-size:13px;margin:0}
-.hidden{display:none}
-.nav-tabs{display:flex;justify-content:space-around;background:#eef2f6;padding:10px;border-radius:10px;margin-bottom:15px;flex-wrap:wrap}
-.nav-tabs button{width:23%;margin:0;padding:8px 2px;font-size:12px;background:transparent;color:#333}
-.nav-tabs button.active{background:#2a5298;color:#fff}
+.hidden{display:none!important}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:450px;background:#fff;display:flex;justify-content:space-around;border-top:1px solid #ddd;padding:10px 0 14px;z-index:100;box-shadow:0 -3px 10px rgba(0,0,0,.08)}
+.bottom-nav button{width:23%;margin:0;padding:6px 2px;font-size:12px;background:transparent;color:#666;border:none;box-shadow:none}
+.bottom-nav button.active{color:#2a5298;font-weight:800}
+.bottom-nav button span{font-size:20px;display:block}
 .notif-panel{position:absolute;top:65px;right:15px;left:15px;background:#fff;color:#333;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:99;padding:15px}
 .notif-item{padding:10px;border-bottom:1px solid #eee;font-size:14px}
 .profile-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
-.profile-row:last-child{border:none}
 .live-dot{display:inline-block;width:8px;height:8px;background:#22c55e;border-radius:50%;margin-right:5px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.3}}
+.err-box{background:#fee2e2;color:#991b1b;padding:10px;border-radius:8px;font-size:13px;margin-top:8px;display:none}
+.ok-box{background:#dcfce7;color:#166534;padding:10px;border-radius:8px;font-size:13px;margin-top:8px;display:none}
+.lock-msg{background:#fff3cd;border:1px solid #ffcc00;padding:12px;border-radius:10px;font-size:13px;text-align:center;margin-top:15px}
 </style>
 </head>
 <body>
 <div class="app-container">
 <div class="header">
-  <div class="top-row">
-    <div class="logo">💰 Global Cash Rewards</div>
-    <button class="bell" onclick="toggleNotif()">🔔<span class="bell-dot" id="bellDot"></span></button>
-  </div>
-  <div class="news-ticker"><span id="newsText">🔴 LIVE • Loading latest news...</span></div>
-  <div id="user-header-info" class="hidden">
-    <p id="user-email-display" style="font-size:13px;opacity:.9;text-align:center"></p>
-    <div class="balance-card"><span style="font-size:13px">Your Current Balance</span><div class="balance-amount">$<span id="user-balance">0.00</span></div></div>
-  </div>
-  <div id="notifPanel" class="notif-panel hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h3>🔔 Notifications</h3><button onclick="toggleNotif()" style="width:auto;background:#eee;color:#333;padding:5px 10px;margin:0">X</button></div>
-    <div id="notifList"></div>
-    <button onclick="enablePush()" style="background:#10b981">Enable Push Notifications</button>
-  </div>
+<div class="top-row"><div class="logo">💰 Global Cash Rewards</div><button class="bell" onclick="toggleNotif()">🔔<span class="bell-dot" id="bellDot"></span></button></div>
+<div class="news-ticker"><span id="newsText">🔴 LIVE • Loading latest news...</span></div>
+<div id="user-header-info" class="hidden"><p id="user-email-display" style="font-size:13px;opacity:.9;text-align:center"></p><div class="balance-card"><span style="font-size:13px">Your Current Balance</span><div class="balance-amount">$<span id="user-balance">0.00</span></div></div></div>
+<div id="notifPanel" class="notif-panel hidden"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🔔 Notifications</h3><button onclick="toggleNotif()" style="width:auto;background:#eee;color:#333;padding:5px 10px;margin:0">X</button></div><div id="notifList"></div><button onclick="enablePush()" style="background:#10b981">Enable Push Notifications</button></div>
 </div>
 
 <div id="auth-section" class="section">
-  <div class="card">
-    <h3 id="auth-title">Login</h3>
-    <input type="text" id="name-input" class="hidden" placeholder="Your Full Name">
-    <input type="email" id="email-input" placeholder="Email Address">
-    <input type="password" id="password-input" placeholder="Password (min 6 characters)">
-    <input type="text" id="ref-input" class="hidden" placeholder="Referral Code (Optional)">
-    <button id="auth-submit-btn" onclick="handleAuth()">Login</button>
-    <p style="text-align:center;margin-top:12px;font-size:14px"><span id="auth-toggle-text">Don't have an account?</span> <a href="#" onclick="toggleAuthMode()" style="color:#2a5298;font-weight:bold">Register</a></p>
-  </div>
-  <div class="card" style="text-align:center"><p style="font-size:13px;color:#666"><span class="live-dot"></span><b>LIVE NEWS</b></p><p id="newsBox" style="font-size:14px;margin-top:8px">Loading news...</p></div>
+<div class="card"><h3 id="auth-title">Create New Account</h3>
+<p style="font-size:13px;color:#666">⚠️ 1 Device = 1 Account for Register. Login can be done from any device.</p>
+<input type="text" id="name-input" placeholder="Your Full Name">
+<input type="email" id="email-input" placeholder="Email Address">
+<input type="password" id="password-input" placeholder="Password (min 6 characters)">
+<input type="text" id="ref-input" placeholder="Referral Code (Optional)">
+<div id="errBox" class="err-box"></div><div id="okBox" class="ok-box"></div>
+<button id="auth-submit-btn" onclick="handleAuth()">Register</button>
+<p style="text-align:center;margin-top:12px;font-size:14px"><span id="auth-toggle-text">Already have an account?</span> <a href="#" onclick="toggleAuthMode()" style="color:#2a5298;font-weight:bold">Login</a></p></div>
+<div class="lock-msg">🔒 Register: 1 Device = 1 Account<br>Login: যেকোনো ডিভাইসে পারবে ✅<br>Earn, Withdraw, Refer, My Account - আগে Register করতে হবে।</div>
+<div class="card" style="text-align:center;margin-top:15px"><p style="font-size:13px;color:#666"><span class="live-dot"></span><b>LIVE NEWS</b></p><p id="newsBox" style="font-size:14px;margin-top:8px">Loading news...</p></div>
 </div>
 
 <div id="dashboard-section" class="section hidden">
-  <div class="nav-tabs">
-    <button id="tab-earn" class="active" onclick="switchTab('earn')">Earn</button>
-    <button id="tab-withdraw" onclick="switchTab('withdraw')">Withdraw</button>
-    <button id="tab-refer" onclick="switchTab('refer')">Refer</button>
-    <button id="tab-account" onclick="switchTab('account')">My Account</button>
-  </div>
-
-  <div id="view-earn">
-    <div class="card"><h3>Daily Check-in Bonus</h3><p style="font-size:13px;color:#555">Login daily and collect your bonus.</p><button class="btn-green" onclick="claimDailyBonus()">Claim Bonus (+$0.05)</button></div>
-    <div class="card"><h3>Micro Tasks & Surveys</h3>
-      <div class="task-item"><div><strong>Watch YouTube Video</strong><div style="font-size:12px;color:#10b981">Reward: $0.02</div></div><button class="task-btn" onclick="completeTask(0.02,'YouTube')">Do Task</button></div>
-      <div class="task-item"><div><strong>CPX Research Survey</strong><div style="font-size:12px;color:#10b981">Reward: Up to $0.50</div></div><button class="task-btn" onclick="completeTask(0.10,'CPX Survey')">Start</button></div>
-      <div class="task-item"><div><strong>Visit Website</strong><div style="font-size:12px;color:#10b981">Reward: $0.01</div></div><button class="task-btn" onclick="completeTask(0.01,'Visit')">Visit</button></div>
-    </div>
-  </div>
-
-  <div id="view-withdraw" class="hidden">
-    <div class="card"><h3>Withdraw Money</h3><p style="font-size:12px;color:#666;margin-bottom:10px">Minimum Withdraw: $2.00</p>
-    <select id="withdraw-method"><option>Bkash</option><option>Nagad</option><option>Binance (USDT)</option><option>PayPal</option></select>
-    <input type="text" id="withdraw-account" placeholder="Account Number or Email">
-    <input type="number" id="withdraw-amount" placeholder="Amount ($ USD)" step="0.1">
-    <button class="btn-green" onclick="requestWithdraw()">Send Withdraw Request</button></div>
-  </div>
-
-  <div id="view-refer" class="hidden">
-    <div class="card"><h3>Refer Your Friends</h3><p style="font-size:13px;color:#555">Share your referral code and earn commission:</p>
-    <input type="text" id="my-ref-code" readonly style="font-weight:bold;text-align:center;background:#eef2f6">
-    <button onclick="copyRefCode()">Copy Code</button>
-    <p style="font-size:12px;color:#666;margin-top:10px;text-align:center">Your Referrals: <b id="ref-count">0</b></p></div>
-  </div>
-
-  <div id="view-account" class="hidden">
-    <div class="card">
-      <h3>👤 My Account</h3>
-      <div class="profile-row"><span>Full Name</span><b id="acc-name">-</b></div>
-      <div class="profile-row"><span>Email</span><b id="acc-email">-</b></div>
-      <div class="profile-row"><span>Referral Code</span><b id="acc-code" style="color:#2a5298">-</b></div>
-      <div class="profile-row"><span>Current Balance</span><b id="acc-balance" style="color:#10b981">$0.00</b></div>
-      <div class="profile-row"><span>Total Earned</span><b id="acc-earned">$0.00</b></div>
-      <div class="profile-row"><span>Total Withdrawn</span><b id="acc-withdrawn">$0.00</b></div>
-      <div class="profile-row"><span>Member Since</span><b id="acc-joined">-</b></div>
-    </div>
-    <div class="card"><h3>Account Settings</h3>
-      <input type="text" id="edit-name" placeholder="Update Your Name">
-      <button onclick="updateName()">Update Name</button>
-      <button class="btn-gray" onclick="resetPassword()">Reset Password (Email)</button>
-    </div>
-    <button class="btn-red" onclick="logout()">Logout</button>
-  </div>
+<div id="view-earn"><div class="card"><h3>Daily Check-in Bonus</h3><p style="font-size:13px;color:#555">Login daily and collect your bonus.</p><button class="btn-green" onclick="claimDailyBonus()">Claim Bonus (+$0.05)</button></div>
+<div class="card"><h3>Micro Tasks & Surveys</h3>
+<div class="task-item"><div><strong>Watch YouTube Video</strong><div style="font-size:12px;color:#10b981">Reward: $0.02</div></div><button class="task-btn" onclick="completeTask(0.02,'YouTube')">Do Task</button></div>
+<div class="task-item"><div><strong>CPX Research Survey</strong><div style="font-size:12px;color:#10b981">Reward: Up to $0.50</div></div><button class="task-btn" onclick="completeTask(0.10,'CPX Survey')">Start</button></div>
+<div class="task-item"><div><strong>Visit Website</strong><div style="font-size:12px;color:#10b981">Reward: $0.01</div></div><button class="task-btn" onclick="completeTask(0.01,'Visit')">Visit</button></div></div></div>
+<div id="view-withdraw" class="hidden"><div class="card"><h3>Withdraw Money</h3><p style="font-size:12px;color:#666">Minimum Withdraw: $2.00</p>
+<select id="withdraw-method"><option>Bkash</option><option>Nagad</option><option>Binance (USDT)</option><option>PayPal</option></select>
+<input type="text" id="withdraw-account" placeholder="Account Number or Email">
+<input type="number" id="withdraw-amount" placeholder="Amount ($ USD)" step="0.1">
+<button class="btn-green" onclick="requestWithdraw()">Send Withdraw Request</button></div></div>
+<div id="view-refer" class="hidden"><div class="card"><h3>Refer Your Friends</h3><p style="font-size:13px;color:#555">Share your referral code:</p>
+<input type="text" id="my-ref-code" readonly style="font-weight:bold;text-align:center;background:#eef2f6">
+<button onclick="copyRefCode()">Copy Code</button><p style="font-size:12px;text-align:center;margin-top:10px">Your Referrals: <b id="ref-count">0</b></p></div></div>
+<div id="view-account" class="hidden"><div class="card"><h3>👤 My Account</h3>
+<div class="profile-row"><span>Full Name</span><b id="acc-name">-</b></div>
+<div class="profile-row"><span>Email</span><b id="acc-email">-</b></div>
+<div class="profile-row"><span>Device ID</span><b id="acc-device" style="font-size:11px">-</b></div>
+<div class="profile-row"><span>Referral Code</span><b id="acc-code" style="color:#2a5298">-</b></div>
+<div class="profile-row"><span>Current Balance</span><b id="acc-balance" style="color:#10b981">$0.00</b></div>
+<div class="profile-row"><span>Total Earned</span><b id="acc-earned">$0.00</b></div>
+<div class="profile-row"><span>Total Withdrawn</span><b id="acc-withdrawn">$0.00</b></div>
+<div class="profile-row"><span>Member Since</span><b id="acc-joined">-</b></div></div>
+<div class="card"><h3>Account Settings</h3><input type="text" id="edit-name" placeholder="Update Your Name"><button onclick="updateName()">Update Name</button><button class="btn-gray" onclick="resetPassword()">Reset Password (Email)</button></div>
+<button class="btn-red" onclick="logout()">Logout</button></div>
 </div>
+</div>
+
+<div id="bottomNav" class="bottom-nav hidden">
+<button id="tab-earn" class="active" onclick="switchTab('earn')"><span>💰</span>Earn</button>
+<button id="tab-withdraw" onclick="switchTab('withdraw')"><span>💳</span>Withdraw</button>
+<button id="tab-refer" onclick="switchTab('refer')"><span>👥</span>Refer</button>
+<button id="tab-account" onclick="switchTab('account')"><span>👤</span>My Account</button>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",
-  authDomain: "globalcashrewards-de405.firebaseapp.com",
-  databaseURL: "https://globalcashrewards-de405-default-rtdb.firebaseio.com",
-  projectId: "globalcashrewards-de405",
-  storageBucket: "globalcashrewards-de405.firebasestorage.app",
-  messagingSenderId: "316931015642",
-  appId: "1:316931015642:web:296e8fc5e47b4a8da176e3",
-  measurementId: "G-7P81H9D89T"
-};
-firebase.initializeApp(firebaseConfig);
+function showErr(msg){ const e=document.getElementById('errBox'); e.innerText=msg; e.style.display='block'; document.getElementById('okBox').style.display='none'; }
+function showOk(msg){ const e=document.getElementById('okBox'); e.innerText=msg; e.style.display='block'; document.getElementById('errBox').style.display='none'; }
+function hideMsg(){ document.getElementById('errBox').style.display='none'; document.getElementById('okBox').style.display='none'; }
+function isValidEmail(email){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+function safeNum(v,def){ const n=parseFloat(v); return isNaN(n)?def:n; }
+function getDeviceId(){ try{ let id=localStorage.getItem('gcr_device_id'); if(!id){ id='DEV-'+Date.now().toString(36)+'-'+Math.random().toString(36).substring(2,8).toUpperCase(); localStorage.setItem('gcr_device_id',id); } return id; }catch(e){ return 'DEV-BROWSER-'+navigator.userAgent.length; } }
+const DEVICE_ID=getDeviceId();
+const firebaseConfig = {apiKey:"AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",authDomain:"globalcashrewards-de405.firebaseapp.com",databaseURL:"https://globalcashrewards-de405-default-rtdb.firebaseio.com",projectId:"globalcashrewards-de405",storageBucket:"globalcashrewards-de405.firebasestorage.app",messagingSenderId:"316931015642",appId:"1:316931015642:web:296e8fc5e47b4a8da176e3",measurementId:"G-7P81H9D89T"};
+try{ firebase.initializeApp(firebaseConfig); }catch(e){}
 const auth=firebase.auth(); const db=firebase.database();
-let isRegisterMode=false, currentUser=null, currentBalance=0, userData={};
-let notifications=[{title:"Welcome Bonus",text:"Welcome to Global Cash Rewards! Claim your daily bonus."},{title:"New Task Available",text:"New YouTube task added. Earn $0.02 now."},{title:"Payment Update",text:"Withdrawals are processed within 24 hours."}];
-function renderNotif(){ document.getElementById('notifList').innerHTML=notifications.map(n=>`<div class="notif-item"><b>${n.title}</b><br>${n.text}</div>`).join(''); }
+let isRegisterMode=true, currentUser=null, currentBalance=0, userData={}, isBusy=false;
+let notifications=[{title:"Welcome Bonus",text:"Welcome! Claim your daily bonus."},{title:"New Task Available",text:"New YouTube task added. Earn $0.02 now."},{title:"Payment Update",text:"Withdrawals are processed within 24 hours."}];
+function renderNotif(){ try{ document.getElementById('notifList').innerHTML=notifications.map(n=>`<div class="notif-item"><b>${n.title}</b><br>${n.text}</div>`).join(''); }catch(e){} }
 renderNotif();
 function toggleNotif(){ document.getElementById('notifPanel').classList.toggle('hidden'); document.getElementById('bellDot').style.display='none'; }
-function enablePush(){ if("Notification" in window){ Notification.requestPermission().then(p=>{ if(p==="granted"){ new Notification("Global Cash Rewards",{body:"Notifications Enabled!"}); alert("Notifications Enabled!"); } else alert("Please allow notifications."); }); } }
-function pushNotif(t,txt){ notifications.unshift({title:t,text:txt}); renderNotif(); document.getElementById('bellDot').style.display='block'; if(Notification.permission==="granted"){ new Notification(t,{body:txt}); } }
-async function loadLiveNews(){
-  try{
-    const res=await fetch("https://api.rss2json.com/v1/api.json?rss_url=https://feeds.bbci.co.uk/news/world/rss.xml");
-    const data=await res.json();
-    if(data.items && data.items.length){ const titles=data.items.slice(0,5).map(i=>i.title); document.getElementById('newsText').innerText="🔴 LIVE • "+titles.join("  •  "); document.getElementById('newsBox').innerText=titles[0]; let idx=0; setInterval(()=>{ idx=(idx+1)%titles.length; document.getElementById('newsBox').innerText=titles[idx]; },15000); return; }
-    throw new Error("no");
-  }catch(e){ const f=["🔴 LIVE • Bitcoin crosses new high as global markets rise","🔴 LIVE • New work-from-home earning apps trending in 2026","🔴 LIVE • Bangladesh mobile banking users cross 20 crore","🔴 LIVE • Global freelancing market grows - earn from home"]; document.getElementById('newsText').innerText=f.join("  •  "); document.getElementById('newsBox').innerText=f[0]; }
-}
+function enablePush(){ try{ if("Notification" in window){ Notification.requestPermission().then(p=>{ if(p==="granted"){ alert("Notifications Enabled!"); } }); } }catch(e){} }
+function pushNotif(t,txt){ notifications.unshift({title:t,text:txt}); renderNotif(); try{ document.getElementById('bellDot').style.display='block'; }catch(e){} }
+async function loadLiveNews(){ try{ const res=await fetch("https://api.rss2json.com/v1/api.json?rss_url=https://feeds.bbci.co.uk/news/world/rss.xml"); const data=await res.json(); if(data.items&&data.items.length){ const titles=data.items.slice(0,5).map(i=>i.title); document.getElementById('newsText').innerText="🔴 LIVE • "+titles.join("  •  "); document.getElementById('newsBox').innerText=titles[0]; let idx=0; setInterval(()=>{ idx=(idx+1)%titles.length; document.getElementById('newsBox').innerText=titles[idx]; },15000); return; } }catch(e){ const f=["🔴 LIVE • Bitcoin crosses new high","🔴 LIVE • New earning apps trending in 2026","🔴 LIVE • Global freelancing market grows"]; document.getElementById('newsText').innerText=f.join("  •  "); document.getElementById('newsBox').innerText=f[0]; } }
 loadLiveNews();
-function switchTab(t){ ['earn','withdraw','refer','account'].forEach(x=>{ document.getElementById('view-'+x).classList.toggle('hidden',x!==t); document.getElementById('tab-'+x).classList.toggle('active',x===t); }); }
-function toggleAuthMode(){ isRegisterMode=!isRegisterMode; document.getElementById('auth-title').innerText=isRegisterMode?"Create New Account":"Login"; document.getElementById('auth-submit-btn').innerText=isRegisterMode?"Register":"Login"; document.getElementById('name-input').classList.toggle('hidden',!isRegisterMode); document.getElementById('ref-input').classList.toggle('hidden',!isRegisterMode); document.getElementById('auth-toggle-text').innerText=isRegisterMode?"Already have an account?":"Don't have an account?"; }
+function switchTab(t){ if(!currentUser){ alert("Please Register / Login first!"); return; } ['earn','withdraw','refer','account'].forEach(x=>{ document.getElementById('view-'+x).classList.toggle('hidden',x!==t); document.getElementById('tab-'+x).classList.toggle('active',x===t); }); window.scrollTo({top:0,behavior:'smooth'}); }
+function toggleAuthMode(){ hideMsg(); isRegisterMode=!isRegisterMode; document.getElementById('auth-title').innerText=isRegisterMode?"Create New Account":"Login"; document.getElementById('auth-submit-btn').innerText=isRegisterMode?"Register":"Login"; document.getElementById('name-input').classList.toggle('hidden',!isRegisterMode); document.getElementById('ref-input').classList.toggle('hidden',!isRegisterMode); document.getElementById('auth-toggle-text').innerText=isRegisterMode?"Already have an account?":"Don't have an account?"; }
 async function handleAuth(){
-  const email=document.getElementById('email-input').value.trim(); const password=document.getElementById('password-input').value.trim(); const name=document.getElementById('name-input').value.trim(); const referredBy=document.getElementById('ref-input').value.trim();
-  if(!email||!password) return alert("Enter Email and Password!");
+  if(isBusy) return; hideMsg();
   try{
+    const email=(document.getElementById('email-input').value||"").trim().toLowerCase();
+    const password=(document.getElementById('password-input').value||"").trim();
+    const name=(document.getElementById('name-input').value||"").trim();
+    const referredBy=(document.getElementById('ref-input').value||"").trim().toUpperCase();
+    if(!email){ showErr("⚠️ Email দেন! খালি রাখা যাবে না।"); return; }
+    if(!isValidEmail(email)){ showErr("⚠️ সঠিক Email দেন! যেমন: name@gmail.com"); return; }
+    if(!password){ showErr("⚠️ Password দেন!"); return; }
+    if(password.length<6){ showErr("⚠️ Password কমপক্ষে ৬ অক্ষরের হতে হবে!"); return; }
+    if(isRegisterMode && !name){ showErr("⚠️ আপনার নাম দেন!"); return; }
+    if(isRegisterMode && name.length<3){ showErr("⚠️ নাম কমপক্ষে ৩ অক্ষরের হতে হবে!"); return; }
+    if(!navigator.onLine){ showErr("⚠️ Internet নাই! Internet চালু করে আবার চেষ্টা করেন।"); return; }
+    const btn=document.getElementById('auth-submit-btn'); btn.disabled=true; btn.innerText="Please wait..."; isBusy=true;
     if(isRegisterMode){
-      const cred=await auth.createUserWithEmailAndPassword(email,password); const uid=cred.user.uid; const myCode="GCR"+uid.substring(0,5).toUpperCase();
-      await db.ref('users/'+uid).set({name:name||"User",email:email,balance:0,totalEarned:0,totalWithdrawn:0,referrals:0,referralCode:myCode,referredBy:referredBy||"none",lastDailyBonus:"",joined:new Date().toLocaleDateString()});
-      if(referredBy && referredBy!=="none"){ const snap=await db.ref('users').orderByChild('referralCode').equalTo(referredBy).once('value'); snap.forEach(child=>{ db.ref('users/'+child.key).update({balance:(child.val().balance||0)+0.20, referrals:(child.val().referrals||0)+1}); }); }
-      pushNotif("Account Created","Welcome "+(name||"User")+"! Your account is ready.");
-    } else { await auth.signInWithEmailAndPassword(email,password); }
-  }catch(e){ alert("Error: "+e.message); }
+      // REGISTER ONLY - 1 Device = 1 Account
+      const devSnap=await db.ref('devices/'+DEVICE_ID).once('value');
+      if(devSnap.exists()){ showErr("⛔ এই ডিভাইসে আগে ১টা অ্যাকাউন্ট খোলা আছে! ১ ডিভাইসে ১টাই Register হবে। আগের অ্যাকাউন্ট দিয়ে Login করেন।"); btn.disabled=false; btn.innerText="Register"; isBusy=false; return; }
+      const cred=await auth.createUserWithEmailAndPassword(email,password);
+      const uid=cred.user.uid;
+      const myCode="GCR"+uid.substring(0,5).toUpperCase();
+      await db.ref('users/'+uid).set({name:name,email:email,balance:0,totalEarned:0,totalWithdrawn:0,referrals:0,referralCode:myCode,referredBy:referredBy||"none",deviceId:DEVICE_ID,lastDailyBonus:"",joined:new Date().toLocaleDateString()});
+      await db.ref('devices/'+DEVICE_ID).set({uid:uid,email:email,createdAt:new Date().toISOString()});
+      if(referredBy && referredBy!=="none"){ try{ const snap=await db.ref('users').orderByChild('referralCode').equalTo(referredBy).once('value'); snap.forEach(child=>{ if(child.key!==uid){ db.ref('users/'+child.key).update({balance:safeNum(child.val().balance,0)+0.20, referrals:safeNum(child.val().referrals,0)+1}); } }); }catch(e){} }
+      showOk("✅ Account তৈরি হয়ে গেছে! ভিতরে যাচ্ছেন...");
+      pushNotif("Account Created","Welcome "+name+"!");
+    } else {
+      // LOGIN - ANY DEVICE ALLOWED ✅ কোনো ডিভাইস লক নাই
+      await auth.signInWithEmailAndPassword(email,password);
+      showOk("✅ Login সফল! ভিতরে যাচ্ছেন...");
+    }
+  }catch(e){
+    let msg="Something went wrong. আবার চেষ্টা করেন।";
+    if(e && e.code==="auth/email-already-in-use") msg="⛔ এই Email দিয়ে আগে অ্যাকাউন্ট খোলা আছে! Login করেন।";
+    else if(e && e.code==="auth/invalid-credential") msg="⛔ Email বা Password ভুল! সঠিকটা দেন।";
+    else if(e && e.code==="auth/user-not-found") msg="⛔ এই Email দিয়ে কোনো অ্যাকাউন্ট নাই! আগে Register করেন।";
+    else if(e && e.code==="auth/wrong-password") msg="⛔ Password ভুল! আবার চেষ্টা করেন।";
+    else if(e && e.code==="auth/network-request-failed") msg="⛔ Internet সমস্যা! Internet চালু করে আবার চেষ্টা করেন।";
+    else if(e && e.message) msg="⚠️ "+e.message;
+    showErr(msg);
+  }finally{ const btn=document.getElementById('auth-submit-btn'); if(btn){ btn.disabled=false; btn.innerText=isRegisterMode?"Register":"Login"; } isBusy=false; }
 }
 auth.onAuthStateChanged(user=>{
-  if(user){ currentUser=user; document.getElementById('auth-section').classList.add('hidden'); document.getElementById('dashboard-section').classList.remove('hidden'); document.getElementById('user-header-info').classList.remove('hidden'); document.getElementById('user-email-display').innerText=user.email;
-    db.ref('users/'+user.uid).on('value',snap=>{ const d=snap.val(); if(d){ userData=d; currentBalance=parseFloat(d.balance||0); document.getElementById('user-balance').innerText=currentBalance.toFixed(2); document.getElementById('my-ref-code').value=d.referralCode||""; document.getElementById('ref-count').innerText=d.referrals||0;
-    document.getElementById('acc-name').innerText=d.name||"-"; document.getElementById('acc-email').innerText=d.email||"-"; document.getElementById('acc-code').innerText=d.referralCode||"-"; document.getElementById('acc-balance').innerText="$"+currentBalance.toFixed(2); document.getElementById('acc-earned').innerText="$"+(d.totalEarned||0).toFixed(2); document.getElementById('acc-withdrawn').innerText="$"+(d.totalWithdrawn||0).toFixed(2); document.getElementById('acc-joined').innerText=d.joined||"-"; document.getElementById('edit-name').value=d.name||""; } });
-  } else { currentUser=null; document.getElementById('auth-section').classList.remove('hidden'); document.getElementById('dashboard-section').classList.add('hidden'); document.getElementById('user-header-info').classList.add('hidden'); }
+  try{
+    if(user){
+      currentUser=user;
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('user-header-info').classList.remove('hidden');
+      document.getElementById('bottomNav').classList.remove('hidden');
+      document.getElementById('user-email-display').innerText=user.email;
+      db.ref('users/'+user.uid).on('value',snap=>{ const d=snap.val(); if(!d) return; userData=d; currentBalance=safeNum(d.balance,0);
+        document.getElementById('user-balance').innerText=currentBalance.toFixed(2);
+        document.getElementById('my-ref-code').value=d.referralCode||"";
+        document.getElementById('ref-count').innerText=d.referrals||0;
+        document.getElementById('acc-name').innerText=d.name||"-";
+        document.getElementById('acc-email').innerText=d.email||"-";
+        document.getElementById('acc-device').innerText=(d.deviceId||DEVICE_ID).substring(0,18)+"...";
+        document.getElementById('acc-code').innerText=d.referralCode||"-";
+        document.getElementById('acc-balance').innerText="$"+currentBalance.toFixed(2);
+        document.getElementById('acc-earned').innerText="$"+safeNum(d.totalEarned,0).toFixed(2);
+        document.getElementById('acc-withdrawn').innerText="$"+safeNum(d.totalWithdrawn,0).toFixed(2);
+        document.getElementById('acc-joined').innerText=d.joined||"-";
+        document.getElementById('edit-name').value=d.name||"";
+      });
+    } else {
+      currentUser=null; userData={}; currentBalance=0;
+      document.getElementById('auth-section').classList.remove('hidden');
+      document.getElementById('dashboard-section').classList.add('hidden');
+      document.getElementById('user-header-info').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+    }
+  }catch(e){}
 });
-async function claimDailyBonus(){ if(!currentUser) return; const today=new Date().toDateString(); if(userData.lastDailyBonus===today) return alert("Already claimed today!"); await db.ref('users/'+currentUser.uid).update({balance:currentBalance+0.05,totalEarned:(userData.totalEarned||0)+0.05,lastDailyBonus:today}); pushNotif("Daily Bonus","You got +$0.05 daily bonus!"); alert("Bonus Added +$0.05"); }
-async function completeTask(amount,name){ if(!currentUser) return alert("Please login first"); await db.ref('users/'+currentUser.uid).update({balance:currentBalance+amount,totalEarned:(userData.totalEarned||0)+amount}); await db.ref('tasks').push({uid:currentUser.uid,task:name,amount:amount,time:new Date().toISOString()}); pushNotif("Task Completed","You earned +$"+amount.toFixed(2)); alert("Task Done! +$"+amount.toFixed(2)); }
-async function requestWithdraw(){ const method=document.getElementById('withdraw-method').value; const account=document.getElementById('withdraw-account').value.trim(); const amount=parseFloat(document.getElementById('withdraw-amount').value); if(!account) return alert("Enter account number!"); if(!amount||amount<2) return alert("Minimum withdraw is $2.00"); if(amount>currentBalance) return alert("Insufficient balance!"); await db.ref('withdraws').push({uid:currentUser.uid,email:currentUser.email,amount:amount,method:method,account:account,status:"pending",time:new Date().toISOString()}); await db.ref('users/'+currentUser.uid).update({balance:currentBalance-amount,totalWithdrawn:(userData.totalWithdrawn||0)+amount}); pushNotif("Withdraw Request","Your $"+amount+" withdraw request sent."); alert("Withdraw request sent!"); }
-function copyRefCode(){ const i=document.getElementById('my-ref-code'); i.select(); document.execCommand('copy'); alert("Referral code copied!"); }
-async function updateName(){ const n=document.getElementById('edit-name').value.trim(); if(!n) return alert("Enter name"); await db.ref('users/'+currentUser.uid).update({name:n}); alert("Name updated!"); }
-async function resetPassword(){ if(!currentUser) return; await auth.sendPasswordResetEmail(currentUser.email); alert("Password reset email sent to "+currentUser.email); }
-function logout(){ auth.signOut(); }
+async function claimDailyBonus(){ try{ if(!currentUser) return alert("Please Register first!"); const today=new Date().toDateString(); if(userData.lastDailyBonus===today) return alert("Already claimed today!"); await db.ref('users/'+currentUser.uid).update({balance:currentBalance+0.05,totalEarned:safeNum(userData.totalEarned,0)+0.05,lastDailyBonus:today}); pushNotif("Daily Bonus","You got +$0.05"); alert("Bonus Added +$0.05"); }catch(e){ alert("আবার চেষ্টা করেন!"); } }
+async function completeTask(amount,name){ try{ if(!currentUser) return alert("Please Register first!"); const amt=safeNum(amount,0); if(amt<=0) return; await db.ref('users/'+currentUser.uid).update({balance:currentBalance+amt,totalEarned:safeNum(userData.totalEarned,0)+amt}); pushNotif("Task Completed","You earned +$"+amt.toFixed(2)); alert("Task Done! +$"+amt.toFixed(2)); }catch(e){ alert("আবার চেষ্টা করেন!"); } }
+async function requestWithdraw(){ try{ if(!currentUser) return alert("Please Register first!"); const method=document.getElementById('withdraw-method').value||"Bkash"; const account=(document.getElementById('withdraw-account').value||"").trim(); const amount=safeNum(document.getElementById('withdraw-amount').value,0); if(!account){ alert("⚠️ Account Number দেন!"); return; } if(account.length<5){ alert("⚠️ সঠিক Account Number দেন!"); return; } if(!amount||amount<2){ alert("⚠️ Minimum withdraw $2.00"); return; } if(amount>currentBalance){ alert("⛔ টাকা কম আছে! Balance: $"+currentBalance.toFixed(2)); return; } await db.ref('withdraws').push({uid:currentUser.uid,email:currentUser.email,amount:amount,method:method,account:account,status:"pending",time:new Date().toISOString()}); await db.ref('users/'+currentUser.uid).update({balance:currentBalance-amount,totalWithdrawn:safeNum(userData.totalWithdrawn,0)+amount}); pushNotif("Withdraw Request","Your $"+amount+" withdraw sent."); alert("Withdraw request sent!"); }catch(e){ alert("আবার চেষ্টা করেন! Internet চেক করেন।"); } }
+function copyRefCode(){ try{ const i=document.getElementById('my-ref-code'); i.select(); document.execCommand('copy'); alert("Referral code copied!"); }catch(e){ alert("Copy হয় নাই, হাত দিয়ে Copy করেন।"); } }
+async function updateName(){ try{ const n=(document.getElementById('edit-name').value||"").trim(); if(!n){ alert("নাম দেন!"); return; } if(n.length<3){ alert("নাম কমপক্ষে ৩ অক্ষরের হতে হবে!"); return; } await db.ref('users/'+currentUser.uid).update({name:n}); alert("Name updated!"); }catch(e){ alert("আবার চেষ্টা করেন!"); } }
+async function resetPassword(){ try{ if(!currentUser) return; await auth.sendPasswordResetEmail(currentUser.email); alert("Password reset email sent!"); }catch(e){ alert("Email পাঠানো যায় নাই, আবার চেষ্টা করেন।"); } }
+function logout(){ try{ auth.signOut(); }catch(e){ location.reload(); } }
 </script>
 </body>
 </html>
