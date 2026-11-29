@@ -1,139 +1,189 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EARNLY - Real Work, Real Pay</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Cash Rewards</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f6fb;color:#111}
-.top{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0001}
-.logo{font-size:22px;font-weight:900;color:#0b5cff}
-.bell{font-size:26px;position:relative;cursor:pointer}.bell i{position:absolute;top:-6px;right:-6px;background:#ff2d55;color:#fff;font-size:11px;padding:2px 6px;border-radius:50%;font-style:normal}
-.card{background:#fff;margin:14px;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001}
-h2{margin:6px 0}h3{margin:6px 0}input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#0b5cff;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
-.btn.green{background:#00b35c}.btn.gold{background:#ffc107;color:#000}.btn.dark{background:#111}
-.small{font-size:12px;color:#666}.row{display:flex;gap:10px}.col{flex:1;background:#eef3ff;border-radius:12px;padding:12px;text-align:center}
-.job{display:flex;justify-content:space-between;gap:10px;border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}
-.tag{background:#e6f9ee;color:#0a8a4a;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
-.mini{padding:8px 12px;border-radius:8px;border:0;background:#0b5cff;color:#fff;font-weight:800;cursor:pointer}
-.page{display:none}.page.active{display:block;padding-bottom:80px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:20}
-.bottom div{text-align:center;font-size:12px;cursor:pointer;color:#666}.bottom div.on{color:#0b5cff;font-weight:800}
-.notif{display:none;background:#fff;border:1px solid #ddd;margin:14px;border-radius:12px;padding:14px}
-.notif div{padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}
-.progress{height:10px;background:#eee;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:#00b35c}
-.center{text-align:center}.red{color:#d00}.green{color:#0a8a4a}
-</style></head><body>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:0}
+body{background:#f0f2f5;color:#333;display:flex;justify-content:center}
+.app-container{width:100%;max-width:450px;background:#fff;min-height:100vh;box-shadow:0 0 15px rgba(0,0,0,.1);padding-bottom:30px;position:relative}
+.header{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;padding:18px 20px 20px;border-bottom-left-radius:20px;border-bottom-right-radius:20px;position:relative}
+.top-row{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:800}
+.bell{position:relative;background:rgba(255,255,255,.2);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:none}
+.bell-dot{position:absolute;top:8px;right:9px;width:10px;height:10px;background:#ef4444;border-radius:50%;border:2px solid #fff}
+.news-ticker{background:#ffcc00;color:#111;font-size:13px;font-weight:700;padding:8px 10px;overflow:hidden;white-space:nowrap;margin:12px -20px -5px -20px}
+.news-ticker span{display:inline-block;animation:scroll 22s linear infinite}
+@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.balance-card{background:rgba(255,255,255,.15);padding:15px;border-radius:12px;margin-top:15px;text-align:center}
+.balance-amount{font-size:32px;font-weight:bold;margin-top:5px}
+.section{padding:20px}
+.card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:15px;margin-bottom:15px}
+.card h3{font-size:16px;margin-bottom:8px;color:#1e3c72}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:14px}
+button{width:100%;padding:12px;background:#2a5298;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+button.btn-green{background:#10b981}
+button.btn-red{background:#ef4444;margin-top:15px}
+button.btn-gray{background:#6b7280}
+.task-item{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:12px;border-radius:8px;border:1px solid #eee;margin-top:10px}
+.task-btn{width:auto;padding:8px 14px;font-size:13px;margin:0}
+.hidden{display:none}
+.nav-tabs{display:flex;justify-content:space-around;background:#eef2f6;padding:10px;border-radius:10px;margin-bottom:15px;flex-wrap:wrap}
+.nav-tabs button{width:23%;margin:0;padding:8px 2px;font-size:12px;background:transparent;color:#333}
+.nav-tabs button.active{background:#2a5298;color:#fff}
+.notif-panel{position:absolute;top:65px;right:15px;left:15px;background:#fff;color:#333;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:99;padding:15px}
+.notif-item{padding:10px;border-bottom:1px solid #eee;font-size:14px}
+.profile-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.profile-row:last-child{border:none}
+.live-dot{display:inline-block;width:8px;height:8px;background:#22c55e;border-radius:50%;margin-right:5px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+</style>
+</head>
+<body>
+<div class="app-container">
+<div class="header">
+  <div class="top-row">
+    <div class="logo">💰 Global Cash Rewards</div>
+    <button class="bell" onclick="toggleNotif()">🔔<span class="bell-dot" id="bellDot"></span></button>
+  </div>
+  <div class="news-ticker"><span id="newsText">🔴 LIVE • Loading latest news...</span></div>
+  <div id="user-header-info" class="hidden">
+    <p id="user-email-display" style="font-size:13px;opacity:.9;text-align:center"></p>
+    <div class="balance-card"><span style="font-size:13px">Your Current Balance</span><div class="balance-amount">$<span id="user-balance">0.00</span></div></div>
+  </div>
+  <div id="notifPanel" class="notif-panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>🔔 Notifications</h3><button onclick="toggleNotif()" style="width:auto;background:#eee;color:#333;padding:5px 10px;margin:0">X</button></div>
+    <div id="notifList"></div>
+    <button onclick="enablePush()" style="background:#10b981">Enable Push Notifications</button>
+  </div>
+</div>
 
-<!-- TOP BAR -->
-<div class="top"><div class="logo">EARNLY</div><div style="display:flex;gap:12px;align-items:center">
-<!-- 🔔 NOTIFICATION BUTTON -->
-<div class="bell" onclick="toggleNotif()">🔔<i id="notifCount">3</i></div>
-<!-- 🛡️ ADMIN BUTTON - SHUDHU ADMIN DEKHBE -->
-<span id="adminBtn" onclick="showPage('adminPage')" style="display:none;font-size:22px;cursor:pointer">🛡️</span>
-<div id="topName">Guest</div></div></div>
+<div id="auth-section" class="section">
+  <div class="card">
+    <h3 id="auth-title">Login</h3>
+    <input type="text" id="name-input" class="hidden" placeholder="Your Full Name">
+    <input type="email" id="email-input" placeholder="Email Address">
+    <input type="password" id="password-input" placeholder="Password (min 6 characters)">
+    <input type="text" id="ref-input" class="hidden" placeholder="Referral Code (Optional)">
+    <button id="auth-submit-btn" onclick="handleAuth()">Login</button>
+    <p style="text-align:center;margin-top:12px;font-size:14px"><span id="auth-toggle-text">Don't have an account?</span> <a href="#" onclick="toggleAuthMode()" style="color:#2a5298;font-weight:bold">Register</a></p>
+  </div>
+  <div class="card" style="text-align:center"><p style="font-size:13px;color:#666"><span class="live-dot"></span><b>LIVE NEWS</b></p><p id="newsBox" style="font-size:14px;margin-top:8px">Loading news...</p></div>
+</div>
 
-<!-- NOTIFICATION POPUP -->
-<div id="notifBox" class="notif"><b>🔔 Notifications</b><div onclick="openCPX()">✅ New CPX Survey Available - $2.50 - Start Now →</div><div>🎉 Your Payment $6.00 Added - CPX</div><div>🔥 Streak Bonus! 3 Day Streak +$0.25</div><div>🎯 New Job: Text Transcription $3.00</div><button class="btn dark" onclick="toggleNotif()">Close</button></div>
+<div id="dashboard-section" class="section hidden">
+  <div class="nav-tabs">
+    <button id="tab-earn" class="active" onclick="switchTab('earn')">Earn</button>
+    <button id="tab-withdraw" onclick="switchTab('withdraw')">Withdraw</button>
+    <button id="tab-refer" onclick="switchTab('refer')">Refer</button>
+    <button id="tab-account" onclick="switchTab('account')">My Account</button>
+  </div>
 
-<!-- ===== 1. SIGN UP ===== -->
-<div id="signupPage" class="page active"><div class="card"><h2>🌟 Create Your EARNLY Account</h2><p class="small">Sign Up First - Without Sign Up Login Will Not Work.</p>
-<input id="rFirst" placeholder="First Name"><input id="rLast" placeholder="Last Name">
-<input id="rGmail" placeholder="Gmail - example@gmail.com"><input id="rPass" type="password" placeholder="Password - 6+ characters">
-<select id="rCountry"><option>Bangladesh</option><option>India</option><option>Pakistan</option><option>USA</option><option>Other</option></select>
-<button class="btn" onclick="sendCode()">📧 Send Verification Code to Gmail</button>
-<input id="rCode" placeholder="6 Digit Code from Gmail">
-<label><input type="checkbox" id="rAgree" style="width:auto"> I agree to Terms</label>
-<button class="btn green" onclick="doSignUp()">✅ Verify & Sign Up</button>
-<p class="center">Already have account? <b style="color:#0b5cff;cursor:pointer" onclick="showPage('loginPage')">Login</b></p>
-<p class="small center">No Bonus. Balance Starts $0.00. Only Real CPX.</p></div></div>
+  <div id="view-earn">
+    <div class="card"><h3>Daily Check-in Bonus</h3><p style="font-size:13px;color:#555">Login daily and collect your bonus.</p><button class="btn-green" onclick="claimDailyBonus()">Claim Bonus (+$0.05)</button></div>
+    <div class="card"><h3>Micro Tasks & Surveys</h3>
+      <div class="task-item"><div><strong>Watch YouTube Video</strong><div style="font-size:12px;color:#10b981">Reward: $0.02</div></div><button class="task-btn" onclick="completeTask(0.02,'YouTube')">Do Task</button></div>
+      <div class="task-item"><div><strong>CPX Research Survey</strong><div style="font-size:12px;color:#10b981">Reward: Up to $0.50</div></div><button class="task-btn" onclick="completeTask(0.10,'CPX Survey')">Start</button></div>
+      <div class="task-item"><div><strong>Visit Website</strong><div style="font-size:12px;color:#10b981">Reward: $0.01</div></div><button class="task-btn" onclick="completeTask(0.01,'Visit')">Visit</button></div>
+    </div>
+  </div>
 
-<!-- ===== 2. LOGIN ===== -->
-<div id="loginPage" class="page"><div class="card"><h2>🔐 Login to EARNLY</h2>
-<input id="lGmail" placeholder="Your Gmail"><input id="lPass" type="password" placeholder="Your Password">
-<button class="btn" onclick="doLogin()">Login → Dashboard</button>
-<p id="loginMsg" class="red center"></p>
-<p class="center">No account? <b style="color:#0b5cff;cursor:pointer" onclick="showPage('signupPage')">Sign Up First</b></p>
-<p class="small center">Admin: admin@earnly.com / admin123</p></div></div>
+  <div id="view-withdraw" class="hidden">
+    <div class="card"><h3>Withdraw Money</h3><p style="font-size:12px;color:#666;margin-bottom:10px">Minimum Withdraw: $2.00</p>
+    <select id="withdraw-method"><option>Bkash</option><option>Nagad</option><option>Binance (USDT)</option><option>PayPal</option></select>
+    <input type="text" id="withdraw-account" placeholder="Account Number or Email">
+    <input type="number" id="withdraw-amount" placeholder="Amount ($ USD)" step="0.1">
+    <button class="btn-green" onclick="requestWithdraw()">Send Withdraw Request</button></div>
+  </div>
 
-<!-- ===== 3. HOME ===== -->
-<div id="homePage" class="page"><div class="card"><div class="small">Welcome back, <b id="homeName">User</b>! ✅ Verified</div><h2>Account Balance</h2><h1 id="bal" style="color:#00b35c;margin:0">$0.00</h1><div class="small">Pending: <b id="pending">$0.00</b> | ≈ <span id="btc">0.00000 BTC</span></div><br>
-<button class="btn gold" onclick="doWithdraw()">💰 Withdraw to Binance → Payment</button><p class="small center">Minimum $10 - Only Binance USDT TRC20</p></div>
-<div class="card"><div class="row"><div class="col"><div class="small">Completed</div><b id="doneCount">0</b></div><div class="col"><div class="small">This Month</div><b id="monthEarn">$0.00</b></div><div class="col"><div class="small">Jobs</div><b>12</b></div></div></div>
-<div class="card"><b>🔥 Streak Bonus</b><div class="small" id="streakText">Come back tomorrow for +$0.25</div><div class="progress"><i id="streakBar" style="width:10%"></i></div></div>
-<div class="card"><b>🏆 Level & Profile</b><div class="small">Profile: <span id="profilePct">78%</span> - <span onclick="completeProfile()" style="color:#0b5cff;cursor:pointer"><u>Complete Profile</u></span></div><div class="progress"><i id="profileBar" style="width:78%"></i></div><div class="small">Level: <b id="levelText">Level 1</b> | XP: <span id="xpText">0 / 100</span></div></div>
-<div class="card"><h3>🎁 Available Jobs - CPX Only</h3><p class="small">No Admin Task. All Jobs From CPX.</p><div id="jobList"></div><button class="btn green" onclick="openCPX()">🎁 Open CPX Offerwall →</button></div>
-<div class="card"><b>🗳️ Vote System</b><p class="small">Vote দেন, +$0.05 Bonus নেন</p><button class="btn gold" onclick="nav('votePage',document.querySelectorAll('.bottom div')[2])">🗳️ Vote Now →</button></div>
-<div class="card"><b>👥 Refer & Earn</b><p class="small">Friend Earns 60%, You Get 5% Extra</p><input id="referLink" readonly><button class="btn" onclick="copyRefer()">📋 Copy My Refer Link</button></div></div>
+  <div id="view-refer" class="hidden">
+    <div class="card"><h3>Refer Your Friends</h3><p style="font-size:13px;color:#555">Share your referral code and earn commission:</p>
+    <input type="text" id="my-ref-code" readonly style="font-weight:bold;text-align:center;background:#eef2f6">
+    <button onclick="copyRefCode()">Copy Code</button>
+    <p style="font-size:12px;color:#666;margin-top:10px;text-align:center">Your Referrals: <b id="ref-count">0</b></p></div>
+  </div>
 
-<!-- ===== 4. JOBS ===== -->
-<div id="jobsPage" class="page"><div class="card"><h2>📋 Jobs</h2><p class="small">All Jobs From CPX. Start Task → CPX Opens → Complete → Money Auto Adds.</p><div id="jobList2"></div><button class="btn green" onclick="openCPX()">Open CPX Offerwall</button></div></div>
+  <div id="view-account" class="hidden">
+    <div class="card">
+      <h3>👤 My Account</h3>
+      <div class="profile-row"><span>Full Name</span><b id="acc-name">-</b></div>
+      <div class="profile-row"><span>Email</span><b id="acc-email">-</b></div>
+      <div class="profile-row"><span>Referral Code</span><b id="acc-code" style="color:#2a5298">-</b></div>
+      <div class="profile-row"><span>Current Balance</span><b id="acc-balance" style="color:#10b981">$0.00</b></div>
+      <div class="profile-row"><span>Total Earned</span><b id="acc-earned">$0.00</b></div>
+      <div class="profile-row"><span>Total Withdrawn</span><b id="acc-withdrawn">$0.00</b></div>
+      <div class="profile-row"><span>Member Since</span><b id="acc-joined">-</b></div>
+    </div>
+    <div class="card"><h3>Account Settings</h3>
+      <input type="text" id="edit-name" placeholder="Update Your Name">
+      <button onclick="updateName()">Update Name</button>
+      <button class="btn-gray" onclick="resetPassword()">Reset Password (Email)</button>
+    </div>
+    <button class="btn-red" onclick="logout()">Logout</button>
+  </div>
+</div>
+</div>
 
-<!-- ===== 5. VOTE ===== -->
-<div id="votePage" class="page"><div class="card"><h2>🗳️ Vote - Choose The Best</h2><p class="small">1 Person = 1 Vote Per Poll. Vote দিলে +$0.05 Bonus. Winner +$1.00</p><p class="small">Ends in: <b>1d 06h 22m</b></p></div>
-<div class="card"><h3>🏆 Best Task</h3><div id="voteTaskList"></div></div>
-<div class="card"><h3>⭐ Best Member</h3><div id="voteMemberList"></div></div>
-<div class="card"><h3>📊 Live Result</h3><div id="voteResult"></div></div></div>
-
-<!-- ===== 6. MY TASKS ===== -->
-<div id="myTasksPage" class="page"><div class="card"><h2>📜 My Tasks</h2><div id="myTasksList"><p class="small">No task yet.</p></div></div></div>
-
-<!-- ===== 7. PAYMENTS ===== -->
-<div id="payPage" class="page"><div class="card"><h2>💰 Payments</h2><div>Balance: <b id="payBal">$0.00</b></div><div class="small">Minimum $10 | Binance USDT TRC20 Only</div><br>
-<input id="wAddr" placeholder="Binance USDT TRC20 Address - T..."><input id="wAmt" type="number" placeholder="Amount - Min $10">
-<button class="btn gold" onclick="doWithdraw2()">💰 Withdraw to Binance</button>
-<h3>Payment History</h3><div id="payHist"><p class="small">No payment yet.</p></div></div></div>
-
-<!-- ===== 8. PROFILE ===== -->
-<div id="profilePage" class="page"><div class="card"><h2>👤 Profile</h2><div>Name: <b id="pName">-</b></div><div>Gmail: <b id="pGmail">-</b></div><div>Country: <b id="pCountry">-</b></div><div>Status: <b class="green">✅ Verified</b></div><div>Level: <b id="pLevel">Level 1</b></div><div>Total Earned: <b id="pEarned">$0.00</b></div><br><button class="btn dark" onclick="logout()">Logout</button></div></div>
-
-<!-- ===== 9. ADMIN - SHUDHU APNI ===== -->
-<div id="adminPage" class="page"><div class="card"><h2>🛡️ Admin Panel - Only You</h2><p class="small">এই পেজ আর কেউ দেখবে না।</p>
-<div>Admin Profit (40%): <b id="adminBal" style="color:#00b35c">$0.00</b></div><div>Total Members: <b id="totalMembers">0</b></div><div>Withdraw Pending: <b id="totalPending">$0.00</b></div>
-<h3>Member List</h3><div id="memberList"></div><h3>Withdraw Requests</h3><div id="withdrawList"></div>
-<button class="btn dark" onclick="showPage('homePage')">Back to Home</button></div></div>
-
-<!-- BOTTOM NAV -->
-<div class="bottom"><div class="on" onclick="nav('homePage',this)">🏠<br>Home</div><div onclick="nav('jobsPage',this)">📋<br>Jobs</div><div onclick="nav('votePage',this)">🗳️<br>Vote</div><div onclick="nav('payPage',this)">💰<br>Payments</div><div onclick="nav('profilePage',this)">👤<br>Profile</div></div>
-
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 <script>
-let users=JSON.parse(localStorage.getItem('earnly_users')||'[]');
-let cur=null,sentOTP='',adminBalance=parseFloat(localStorage.getItem('earnly_admin')||'0');
-let usedIds=JSON.parse(localStorage.getItem('earnly_trans')||'[]');
-let withdraws=JSON.parse(localStorage.getItem('earnly_withdraws')||'[]');
-const ADMIN_EMAIL='admin@earnly.com',ADMIN_PASS='admin123';
-let jobs=[{id:1,title:'Survey: Consumer Preferences',pay:2.50,time:'10 min',cat:'CPX Survey'},{id:2,title:'Product Image Categorization',pay:1.20,time:'5 min',cat:'CPX Data'},{id:3,title:'Text Transcription - English',pay:3.00,time:'8 min',cat:'CPX Transcription'},{id:4,title:'App Install & Test',pay:1.80,time:'12 min',cat:'CPX App'},{id:5,title:'Game Play - Reach Level 10',pay:4.50,time:'20 min',cat:'CPX Game'},{id:6,title:'Quiz: Shopping Habits',pay:0.80,time:'4 min',cat:'CPX Quiz'}];
-function save(){localStorage.setItem('earnly_users',JSON.stringify(users));localStorage.setItem('earnly_admin',adminBalance);localStorage.setItem('earnly_trans',JSON.stringify(usedIds));localStorage.setItem('earnly_withdraws',JSON.stringify(withdraws));}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
-function nav(id,el){if(!cur){alert('আগে Sign Up / Login করেন');showPage('signupPage');return;}document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));if(el)el.classList.add('on');showPage(id);if(id==='homePage')updateHome();if(id==='payPage')updatePay();if(id==='profilePage')updateProfile();if(id==='myTasksPage')updateMyTasks();if(id==='votePage')renderVotes();}
-// SEND CODE
-function sendCode(){let g=document.getElementById('rGmail').value.trim().toLowerCase();if(!g.includes('@gmail.com'))return alert('❌ সঠিক Gmail দেন');if(users.find(u=>u.email===g))return alert('❌ এই Gmail দিয়ে আগে Sign Up করা আছে');sentOTP=Math.floor(100000+Math.random()*900000).toString();alert('✅ Gmail এ Code গেছে! Demo Code: '+sentOTP);}
-// SIGN UP
-function doSignUp(){let fn=document.getElementById('rFirst').value.trim(),ln=document.getElementById('rLast').value.trim(),g=document.getElementById('rGmail').value.trim().toLowerCase(),p=document.getElementById('rPass').value,c=document.getElementById('rCode').value.trim(),co=document.getElementById('rCountry').value;if(!fn||!ln)return alert('নাম দেন');if(!g.includes('@gmail.com'))return alert('সঠিক Gmail দেন');if(p.length<6)return alert('Password ৬+ দেন');if(!document.getElementById('rAgree').checked)return alert('Terms এ টিক দেন');if(c!==sentOTP)return alert('❌ Code ভুল!');users.push({name:fn+' '+ln,email:g,pass:p,verified:true,balance:0,pending:0,streak:0,level:1,xp:0,done:0,earned:0,country:co,history:[],myTasks:[]});save();alert('✅ Sign Up সফল! এখন Login করেন');showPage('loginPage');}
-// LOGIN
-function doLogin(){let g=document.getElementById('lGmail').value.trim().toLowerCase(),p=document.getElementById('lPass').value,msg=document.getElementById('loginMsg');if(g===ADMIN_EMAIL&&p===ADMIN_PASS){document.getElementById('adminBtn').style.display='inline';alert('✅ Welcome Admin!');updateAdmin();showPage('adminPage');return;}let u=users.find(x=>x.email===g);if(!u){msg.innerText='❌ Sign Up করা নাই! আগে Sign Up করেন';return;}if(u.pass!==p){msg.innerText='❌ Password ভুল!';return;}cur=u;cur.streak=(cur.streak||0)+1;if(cur.streak>=3){cur.balance+=0.25;cur.earned+=0.25;cur.history.push('Streak Bonus +$0.25');alert('🔥 Streak Bonus +$0.25!');}save();document.getElementById('adminBtn').style.display='none';document.getElementById('topName').innerText=cur.name;updateHome();showPage('homePage');alert('✅ Welcome '+cur.name);}
-// NOTIF
-function toggleNotif(){let b=document.getElementById('notifBox');b.style.display=b.style.display==='block'?'none':'block';if(b.style.display==='block')document.getElementById('notifCount').innerText='0';}
-function addNotif(t){let c=document.getElementById('notifCount');c.innerText=parseInt(c.innerText)+1;}
-// CPX
-function openCPX(){if(!cur)return alert('Login করেন');let link='https://wall.cpx-research.com/?app_id=YOUR_CPX_APP_ID&user_id='+cur.email;window.open(link);alert('🎁 CPX খুলছে... কাজ শেষ করলে টাকা অটো আসবে - আপনি 60%, Admin 40%');}
-function renderJobs(){let h='';jobs.forEach(j=>{h+='<div class="job"><div><b>'+j.title+'</b><div class="small">'+j.cat+' • '+j.time+' • <span class="tag">Real CPX</span></div></div><div style="text-align:right"><b style="color:#00b35c">$'+j.pay.toFixed(2)+'</b><br><button class="mini" onclick="startJob('+j.id+')">Start Task</button></div></div>';});document.getElementById('jobList').innerHTML=h;document.getElementById('jobList2').innerHTML=h;}
-function startJob(id){let j=jobs.find(x=>x.id===id);cur.myTasks.push({title:j.title,pay:j.pay,status:'In Progress'});save();updateMyTasks();openCPX();}
-function updateMyTasks(){if(!cur)return;let h='';if(!cur.myTasks||cur.myTasks.length===0)h='<p class="small">No task yet.</p>';else cur.myTasks.forEach(t=>{h+='<div class="job"><div><b>'+t.title+'</b><div class="small">'+t.status+'</div></div><b>$'+t.pay.toFixed(2)+'</b></div>';});document.getElementById('myTasksList').innerHTML=h;}
-// VOTE
-let votePolls=[{id:'task1',type:'task',title:'Social Media Promo',desc:'Create & share a post',votes:1248},{id:'task2',type:'task',title:'Refer a Friend',desc:'Invite friends',votes:320},{id:'task3',type:'task',title:'Daily Check-in',desc:'Daily login streak',votes:156},{id:'member1',type:'member',title:'@starlex',desc:'Top Contributor',votes:850},{id:'member2',type:'member',title:'@miracoins',desc:'Highest activity',votes:320},{id:'member3',type:'member',title:'@taskjay',desc:'Community help',votes:156}];
-function renderVotes(){let tt=votePolls.filter(v=>v.type==='task').reduce((s,v)=>s+v.votes,0),tm=votePolls.filter(v=>v.type==='member').reduce((s,v)=>s+v.votes,0),th='',mh='';votePolls.forEach(v=>{let total=v.type==='task'?tt:tm,pct=Math.round((v.votes/total)*100),voted=cur&&localStorage.getItem('voted_'+v.type+'_'+cur.email),btn=voted?'<b>✅ Voted</b>':'<button class="mini" onclick="doVote(\''+v.id+'\',\''+v.type+'\')">Vote</button>',card='<div class="job"><div><b>'+v.title+'</b><div class="small">'+v.desc+' • '+v.votes+' votes • '+pct+'%</div><div class="progress"><i style="width:'+pct+'%"></i></div></div>'+btn+'</div>';if(v.type==='task')th+=card;else mh+=card;});document.getElementById('voteTaskList').innerHTML=th;document.getElementById('voteMemberList').innerHTML=mh;let bt=votePolls.filter(v=>v.type==='task').sort((a,b)=>b.votes-a.votes)[0],bm=votePolls.filter(v=>v.type==='member').sort((a,b)=>b.votes-a.votes)[0];document.getElementById('voteResult').innerHTML='🏆 Best Task: <b>'+bt.title+'</b><br>⭐ Best Member: <b>'+bm.title+'</b> - Prize +$1.00';}
-function doVote(id,type){if(!cur)return alert('Login করেন');if(localStorage.getItem('voted_'+type+'_'+cur.email))return alert('❌ আপনি আগেই Vote দিছেন!');let poll=votePolls.find(v=>v.id===id);poll.votes++;localStorage.setItem('voted_'+type+'_'+cur.email,id);cur.balance+=0.05;cur.earned+=0.05;cur.history.push('Vote Bonus +$0.05');save();updateHome();alert('✅ Vote সফল! +$0.05 Bonus');renderVotes();}
-// AUTO MONEY 60/40
-function onCPXPostback(userGmail,total,trans_id){if(usedIds.includes(trans_id))return;usedIds.push(trans_id);let m=total*0.60,a=total*0.40,u=users.find(x=>x.email===userGmail);if(!u)return;u.balance+=m;u.earned+=m;u.done+=1;u.xp+=10;u.history.push('CPX +$'+m.toFixed(2));adminBalance+=a;save();if(cur&&cur.email===userGmail){cur=u;updateHome();}addNotif('+$'+m.toFixed(2)+' Added');}
-// PAYMENT
-function doWithdraw(){if(!cur)return alert('Login করেন');if(cur.balance<10)return alert('❌ Balance $10 হতে হবে! এখন $'+cur.balance.toFixed(2));let addr=prompt('Binance USDT TRC20 Address দেন:');if(!addr)return;let amt=prompt('কত Withdraw করবেন? Max $'+cur.balance.toFixed(2));amt=parseFloat(amt);if(!amt||amt<10||amt>cur.balance)return alert('❌ সঠিক Amount দেন');cur.balance-=amt;cur.pending+=amt;withdraws.push({email:cur.email,amount:amt,addr,status:'Pending',date:new Date().toLocaleString()});cur.history.push('Withdraw -$'+amt+' to Binance');save();updateHome();alert('✅ Withdraw Request সফল! Admin ২৪ ঘণ্টার ভিতরে Binance থেকে পাঠাবে');}
-function doWithdraw2(){let addr=document.getElementById('wAddr').value.trim(),amt=parseFloat(document.getElementById('wAmt').value);if(!cur)return alert('Login করেন');if(!addr)return alert('Binance Address দেন');if(!amt||amt<10||amt>cur.balance)return alert('❌ Amount ঠিক নাই - Min $10');cur.balance-=amt;cur.pending+=amt;withdraws.push({email:cur.email,amount:amt,addr,status:'Pending'});cur.history.push('Withdraw -$'+amt+' to Binance');save();updatePay();updateHome();alert('✅ Withdraw Request সফল!');}
-function updatePay(){if(!cur)return;document.getElementById('payBal').innerText='$'+cur.balance.toFixed(2);let h='';cur.history.slice().reverse().forEach(x=>{h+='<div class="small" style="padding:8px 0;border-bottom:1px solid #eee">'+x+'</div>';});document.getElementById('payHist').innerHTML=h||'<p class="small">No payment yet.</p>';}
-function updateHome(){if(!cur)return;document.getElementById('homeName').innerText=cur.name;document.getElementById('bal').innerText='$'+cur.balance.toFixed(2);document.getElementById('pending').innerText='$'+(cur.pending||0).toFixed(2);document.getElementById('btc').innerText=(cur.balance/65000).toFixed(5)+' BTC';document.getElementById('doneCount').innerText=cur.done||0;document.getElementById('monthEarn').innerText='$'+(cur.earned||0).toFixed(2);document.getElementById('streakText').innerText='Streak: '+(cur.streak||0)+' Day - Tomorrow +$0.25';document.getElementById('streakBar').style.width=Math.min((cur.streak||0)*15,100)+'%';document.getElementById('levelText').innerText='Level '+(cur.level||1);document.getElementById('xpText').innerText=(cur.xp||0)+' / 100';renderJobs();}
-function updateProfile(){if(!cur)return;document.getElementById('pName').innerText=cur.name;document.getElementById('pGmail').innerText=cur.email;document.getElementById('pCountry').innerText=cur.country;document.getElementById('pLevel').innerText='Level '+(cur.level||1);document.getElementById('pEarned').innerText='$'+(cur.earned||0).toFixed(2);}
-function completeProfile(){document.getElementById('profilePct').innerText='100%';document.getElementById('profileBar').style.width='100%';alert('✅ Profile 100% Complete!');}
-function copyRefer(){if(!cur)return alert('Login করেন');let link=location.href+'?ref='+cur.email;document.getElementById('referLink').value=link;navigator.clipboard.writeText(link);alert('✅ Refer Link Copy হয়েছে:\n'+link);}
-function logout(){cur=null;document.getElementById('adminBtn').style.display='none';showPage('loginPage');}
-function updateAdmin(){document.getElementById('adminBal').innerText='$'+adminBalance.toFixed(2);document.getElementById('totalMembers').innerText=users.length;let pend=withdraws.filter(w=>w.status==='Pending').reduce((s,w)=>s+w.amount,0);document.getElementById('totalPending').innerText='$'+pend.toFixed(2);let mh='';users.forEach(u=>{mh+='<div class="job"><div><b>'+u.name+'</b><div class="small">'+u.email+' • Earned $'+(u.earned||0).toFixed(2)+'</div></div><b>$'+u.balance.toFixed(2)+'</b></div>';});document.getElementById('memberList').innerHTML=mh||'No members yet';let wh='';withdraws.forEach((w,i)=>{wh+='<div class="job"><div><b>'+w.email+'</b><div class="small">$'+w.amount+' • '+w.addr+' • '+w.status+'</div></div><button class="mini" onclick="payUser('+i+')">Paid</button></div>';});document.getElementById('withdrawList').innerHTML=wh||'No withdraw yet';}
-function payUser(i){withdraws[i].status='Paid';let u=users.find(x=>x.email===withdraws[i].email);if(u)u.pending-=withdraws[i].amount;save();updateAdmin();alert('✅ Paid! Binance থেকে টাকা পাঠিয়ে দেন');}
-renderJobs();renderVotes();
-</script></body></html>
+const firebaseConfig = {
+  apiKey: "AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",
+  authDomain: "globalcashrewards-de405.firebaseapp.com",
+  databaseURL: "https://globalcashrewards-de405-default-rtdb.firebaseio.com",
+  projectId: "globalcashrewards-de405",
+  storageBucket: "globalcashrewards-de405.firebasestorage.app",
+  messagingSenderId: "316931015642",
+  appId: "1:316931015642:web:296e8fc5e47b4a8da176e3",
+  measurementId: "G-7P81H9D89T"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(); const db=firebase.database();
+let isRegisterMode=false, currentUser=null, currentBalance=0, userData={};
+let notifications=[{title:"Welcome Bonus",text:"Welcome to Global Cash Rewards! Claim your daily bonus."},{title:"New Task Available",text:"New YouTube task added. Earn $0.02 now."},{title:"Payment Update",text:"Withdrawals are processed within 24 hours."}];
+function renderNotif(){ document.getElementById('notifList').innerHTML=notifications.map(n=>`<div class="notif-item"><b>${n.title}</b><br>${n.text}</div>`).join(''); }
+renderNotif();
+function toggleNotif(){ document.getElementById('notifPanel').classList.toggle('hidden'); document.getElementById('bellDot').style.display='none'; }
+function enablePush(){ if("Notification" in window){ Notification.requestPermission().then(p=>{ if(p==="granted"){ new Notification("Global Cash Rewards",{body:"Notifications Enabled!"}); alert("Notifications Enabled!"); } else alert("Please allow notifications."); }); } }
+function pushNotif(t,txt){ notifications.unshift({title:t,text:txt}); renderNotif(); document.getElementById('bellDot').style.display='block'; if(Notification.permission==="granted"){ new Notification(t,{body:txt}); } }
+async function loadLiveNews(){
+  try{
+    const res=await fetch("https://api.rss2json.com/v1/api.json?rss_url=https://feeds.bbci.co.uk/news/world/rss.xml");
+    const data=await res.json();
+    if(data.items && data.items.length){ const titles=data.items.slice(0,5).map(i=>i.title); document.getElementById('newsText').innerText="🔴 LIVE • "+titles.join("  •  "); document.getElementById('newsBox').innerText=titles[0]; let idx=0; setInterval(()=>{ idx=(idx+1)%titles.length; document.getElementById('newsBox').innerText=titles[idx]; },15000); return; }
+    throw new Error("no");
+  }catch(e){ const f=["🔴 LIVE • Bitcoin crosses new high as global markets rise","🔴 LIVE • New work-from-home earning apps trending in 2026","🔴 LIVE • Bangladesh mobile banking users cross 20 crore","🔴 LIVE • Global freelancing market grows - earn from home"]; document.getElementById('newsText').innerText=f.join("  •  "); document.getElementById('newsBox').innerText=f[0]; }
+}
+loadLiveNews();
+function switchTab(t){ ['earn','withdraw','refer','account'].forEach(x=>{ document.getElementById('view-'+x).classList.toggle('hidden',x!==t); document.getElementById('tab-'+x).classList.toggle('active',x===t); }); }
+function toggleAuthMode(){ isRegisterMode=!isRegisterMode; document.getElementById('auth-title').innerText=isRegisterMode?"Create New Account":"Login"; document.getElementById('auth-submit-btn').innerText=isRegisterMode?"Register":"Login"; document.getElementById('name-input').classList.toggle('hidden',!isRegisterMode); document.getElementById('ref-input').classList.toggle('hidden',!isRegisterMode); document.getElementById('auth-toggle-text').innerText=isRegisterMode?"Already have an account?":"Don't have an account?"; }
+async function handleAuth(){
+  const email=document.getElementById('email-input').value.trim(); const password=document.getElementById('password-input').value.trim(); const name=document.getElementById('name-input').value.trim(); const referredBy=document.getElementById('ref-input').value.trim();
+  if(!email||!password) return alert("Enter Email and Password!");
+  try{
+    if(isRegisterMode){
+      const cred=await auth.createUserWithEmailAndPassword(email,password); const uid=cred.user.uid; const myCode="GCR"+uid.substring(0,5).toUpperCase();
+      await db.ref('users/'+uid).set({name:name||"User",email:email,balance:0,totalEarned:0,totalWithdrawn:0,referrals:0,referralCode:myCode,referredBy:referredBy||"none",lastDailyBonus:"",joined:new Date().toLocaleDateString()});
+      if(referredBy && referredBy!=="none"){ const snap=await db.ref('users').orderByChild('referralCode').equalTo(referredBy).once('value'); snap.forEach(child=>{ db.ref('users/'+child.key).update({balance:(child.val().balance||0)+0.20, referrals:(child.val().referrals||0)+1}); }); }
+      pushNotif("Account Created","Welcome "+(name||"User")+"! Your account is ready.");
+    } else { await auth.signInWithEmailAndPassword(email,password); }
+  }catch(e){ alert("Error: "+e.message); }
+}
+auth.onAuthStateChanged(user=>{
+  if(user){ currentUser=user; document.getElementById('auth-section').classList.add('hidden'); document.getElementById('dashboard-section').classList.remove('hidden'); document.getElementById('user-header-info').classList.remove('hidden'); document.getElementById('user-email-display').innerText=user.email;
+    db.ref('users/'+user.uid).on('value',snap=>{ const d=snap.val(); if(d){ userData=d; currentBalance=parseFloat(d.balance||0); document.getElementById('user-balance').innerText=currentBalance.toFixed(2); document.getElementById('my-ref-code').value=d.referralCode||""; document.getElementById('ref-count').innerText=d.referrals||0;
+    document.getElementById('acc-name').innerText=d.name||"-"; document.getElementById('acc-email').innerText=d.email||"-"; document.getElementById('acc-code').innerText=d.referralCode||"-"; document.getElementById('acc-balance').innerText="$"+currentBalance.toFixed(2); document.getElementById('acc-earned').innerText="$"+(d.totalEarned||0).toFixed(2); document.getElementById('acc-withdrawn').innerText="$"+(d.totalWithdrawn||0).toFixed(2); document.getElementById('acc-joined').innerText=d.joined||"-"; document.getElementById('edit-name').value=d.name||""; } });
+  } else { currentUser=null; document.getElementById('auth-section').classList.remove('hidden'); document.getElementById('dashboard-section').classList.add('hidden'); document.getElementById('user-header-info').classList.add('hidden'); }
+});
+async function claimDailyBonus(){ if(!currentUser) return; const today=new Date().toDateString(); if(userData.lastDailyBonus===today) return alert("Already claimed today!"); await db.ref('users/'+currentUser.uid).update({balance:currentBalance+0.05,totalEarned:(userData.totalEarned||0)+0.05,lastDailyBonus:today}); pushNotif("Daily Bonus","You got +$0.05 daily bonus!"); alert("Bonus Added +$0.05"); }
+async function completeTask(amount,name){ if(!currentUser) return alert("Please login first"); await db.ref('users/'+currentUser.uid).update({balance:currentBalance+amount,totalEarned:(userData.totalEarned||0)+amount}); await db.ref('tasks').push({uid:currentUser.uid,task:name,amount:amount,time:new Date().toISOString()}); pushNotif("Task Completed","You earned +$"+amount.toFixed(2)); alert("Task Done! +$"+amount.toFixed(2)); }
+async function requestWithdraw(){ const method=document.getElementById('withdraw-method').value; const account=document.getElementById('withdraw-account').value.trim(); const amount=parseFloat(document.getElementById('withdraw-amount').value); if(!account) return alert("Enter account number!"); if(!amount||amount<2) return alert("Minimum withdraw is $2.00"); if(amount>currentBalance) return alert("Insufficient balance!"); await db.ref('withdraws').push({uid:currentUser.uid,email:currentUser.email,amount:amount,method:method,account:account,status:"pending",time:new Date().toISOString()}); await db.ref('users/'+currentUser.uid).update({balance:currentBalance-amount,totalWithdrawn:(userData.totalWithdrawn||0)+amount}); pushNotif("Withdraw Request","Your $"+amount+" withdraw request sent."); alert("Withdraw request sent!"); }
+function copyRefCode(){ const i=document.getElementById('my-ref-code'); i.select(); document.execCommand('copy'); alert("Referral code copied!"); }
+async function updateName(){ const n=document.getElementById('edit-name').value.trim(); if(!n) return alert("Enter name"); await db.ref('users/'+currentUser.uid).update({name:n}); alert("Name updated!"); }
+async function resetPassword(){ if(!currentUser) return; await auth.sendPasswordResetEmail(currentUser.email); alert("Password reset email sent to "+currentUser.email); }
+function logout(){ auth.signOut(); }
+</script>
+</body>
+</html>
